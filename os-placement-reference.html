@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS // Placement Reference</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --bg:#10131a;
+  --bg-alt:#151920;
+  --panel:#191e27;
+  --panel-2:#1e2430;
+  --border:#2a3140;
+  --border-soft:#232a37;
+  --text:#e9edf3;
+  --text-dim:#98a2b5;
+  --text-faint:#616b7d;
+
+  --teal:#4ddbc4;
+  --teal-dim:rgba(77,219,196,0.12);
+  --teal-ink:#0c1512;
+  --amber:#f0ab4f;
+  --amber-dim:rgba(240,171,79,0.12);
+  --amber-ink:#1a1206;
+  --red:#ef7a86;
+  --red-dim:rgba(239,122,134,0.12);
+  --violet:#a596f2;
+  --violet-dim:rgba(165,150,242,0.12);
+  --slate:#6b7385;
+  --slate-dim:rgba(107,115,133,0.14);
+
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'IBM Plex Sans',sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+
+  --radius:10px;
+  --radius-sm:6px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.014) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.014) 1px, transparent 1px);
+  background-size:48px 48px;
+}
+::selection{background:var(--teal-dim);color:var(--teal);}
+a{color:inherit;}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;letter-spacing:-0.01em;}
+p{margin:0 0 12px;color:var(--text-dim);}
+code, .mono{font-family:var(--font-mono);}
+
+/* ---------- header ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;
+  background:rgba(16,19,26,0.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border-soft);
+}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:17px;}
+.brand .dot{width:9px;height:9px;border-radius:2px;background:var(--teal);box-shadow:0 0 10px var(--teal);}
+.brand .slash{color:var(--text-faint);font-weight:500;}
+.topbar .tag{
+  font-family:var(--font-mono);font-size:12px;color:var(--text-faint);
+  border:1px solid var(--border);padding:5px 10px;border-radius:20px;
+}
+
+/* ---------- layout ---------- */
+.layout{
+  display:grid;
+  grid-template-columns:250px minmax(0,1fr);
+  max-width:1280px;
+  margin:0 auto;
+  position:relative;
+  z-index:1;
+}
+.sidebar{
+  position:sticky;
+  top:57px;
+  align-self:start;
+  height:calc(100vh - 57px);
+  overflow-y:auto;
+  padding:28px 14px 40px 28px;
+  border-right:1px solid var(--border-soft);
+}
+.sidebar::-webkit-scrollbar{width:5px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+.side-label{font-family:var(--font-mono);font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.12em;margin:0 0 10px 10px;}
+.side-nav{display:flex;flex-direction:column;gap:2px;}
+.side-link{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 10px;border-radius:var(--radius-sm);
+  font-size:13.5px;color:var(--text-dim);text-decoration:none;
+  border:1px solid transparent;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.side-link:hover{background:var(--panel);color:var(--text);}
+.side-link.active{background:var(--teal-dim);color:var(--teal);border-color:rgba(77,219,196,0.25);}
+.side-link .hex{font-family:var(--font-mono);font-size:11px;color:var(--text-faint);min-width:34px;}
+.side-link.active .hex{color:var(--teal);}
+.side-link .pd{width:6px;height:6px;border-radius:50%;margin-left:auto;flex-shrink:0;}
+.pd.p0{background:var(--teal);}
+.pd.p1{background:var(--amber);}
+.pd.p2{background:var(--slate);}
+
+.content{padding:0 32px 100px;min-width:0;}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 4px 40px;border-bottom:1px solid var(--border-soft);margin-bottom:8px;}
+.hero .kicker{
+  font-family:var(--font-mono);font-size:12.5px;color:var(--teal);
+  display:flex;align-items:center;gap:8px;margin-bottom:16px;
+}
+.hero .kicker::before{content:"$";color:var(--text-faint);}
+.hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;font-weight:700;margin-bottom:16px;}
+.hero h1 span{color:var(--teal);}
+.hero .sub{font-size:16px;color:var(--text-dim);max-width:640px;margin-bottom:28px;}
+.stat-strip{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--border-soft);border-radius:var(--radius);overflow:hidden;width:fit-content;}
+.stat{padding:14px 22px;border-right:1px solid var(--border-soft);}
+.stat:last-child{border-right:none;}
+.stat b{display:block;font-family:var(--font-display);font-size:20px;color:var(--text);}
+.stat span{font-size:12px;color:var(--text-faint);}
+
+/* ---------- sections ---------- */
+section.mod{padding:52px 4px 8px;border-bottom:1px solid var(--border-soft);scroll-margin-top:75px;}
+section.mod:last-of-type{border-bottom:none;}
+.mod-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px;}
+.mod-hex{font-family:var(--font-mono);font-size:14px;color:var(--text-faint);}
+.mod-head h2{font-size:clamp(22px,3vw,30px);}
+.badge{
+  font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:0.02em;
+  padding:4px 9px;border-radius:20px;display:inline-flex;align-items:center;gap:5px;
+}
+.badge.p0{background:var(--teal-dim);color:var(--teal);border:1px solid rgba(77,219,196,0.3);}
+.badge.p1{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(240,171,79,0.3);}
+.badge.p2{background:var(--slate-dim);color:var(--text-dim);border:1px solid var(--border);}
+.mod-intro{max-width:760px;font-size:15px;margin-top:14px;}
+
+h3.sub-h{font-family:var(--font-display);font-size:16px;color:var(--text);margin:30px 0 12px;display:flex;align-items:center;gap:8px;}
+h3.sub-h::before{content:"";width:12px;height:2px;background:var(--teal);display:inline-block;}
+
+.card{background:var(--panel);border:1px solid var(--border-soft);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+
+ul.plain{margin:0;padding-left:18px;color:var(--text-dim);font-size:14.5px;}
+ul.plain li{margin-bottom:7px;}
+ul.plain b{color:var(--text);}
+
+/* callout / note box */
+.note{
+  border:1px solid rgba(165,150,242,0.28);background:var(--violet-dim);
+  border-radius:var(--radius);padding:14px 18px;margin:16px 0;font-size:14px;color:var(--text);
+  display:flex;gap:10px;
+}
+.note .ic{color:var(--violet);font-family:var(--font-mono);font-weight:700;flex-shrink:0;}
+.note b{color:var(--violet);}
+
+/* tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--border-soft);border-radius:var(--radius);margin:14px 0;}
+table{width:100%;border-collapse:collapse;font-size:13.8px;min-width:520px;}
+thead th{
+  text-align:left;padding:11px 16px;background:var(--panel-2);
+  font-family:var(--font-mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.06em;
+  color:var(--text-faint);border-bottom:1px solid var(--border-soft);white-space:nowrap;
+}
+tbody td{padding:11px 16px;border-bottom:1px solid var(--border-soft);color:var(--text-dim);vertical-align:top;}
+tbody tr:last-child td{border-bottom:none;}
+tbody td b, tbody td strong{color:var(--text);}
+tbody tr:hover{background:rgba(255,255,255,0.015);}
+
+/* chips */
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;}
+.chip{
+  font-family:var(--font-mono);font-size:12.5px;padding:7px 13px;border-radius:6px;
+  border:1px solid var(--border);background:var(--panel-2);color:var(--text-dim);
+}
+.chip.on{border-color:rgba(77,219,196,0.35);background:var(--teal-dim);color:var(--teal);}
+.arrow{color:var(--text-faint);font-family:var(--font-mono);}
+
+/* formulas */
+.formula{
+  font-family:var(--font-mono);font-size:14.5px;background:var(--panel-2);
+  border:1px solid var(--border);border-left:3px solid var(--teal);
+  border-radius:6px;padding:12px 16px;margin:10px 0;color:var(--text);overflow-x:auto;white-space:nowrap;
+}
+.formula .lbl{display:block;font-family:var(--font-body);font-size:11.5px;color:var(--text-faint);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em;}
+
+/* gantt */
+.gantt-track{position:relative;height:52px;background:var(--panel-2);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.gantt-seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:600;font-size:13px;color:#0b120f;border-right:1px solid rgba(0,0,0,0.3);}
+.gantt-ticks{position:relative;height:22px;margin-top:4px;}
+.gantt-tick{position:absolute;transform:translateX(-50%);font-family:var(--font-mono);font-size:11px;color:var(--text-faint);}
+
+/* reference string chips */
+.ref-row{display:flex;align-items:center;gap:4px;margin:10px 0;flex-wrap:wrap;}
+.ref-row .rr-label{font-family:var(--font-mono);font-size:11.5px;color:var(--text-faint);width:64px;flex-shrink:0;}
+.rchip{
+  font-family:var(--font-mono);font-size:12.5px;width:30px;height:30px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;border-radius:5px;font-weight:600;
+}
+.rchip.fault{background:var(--red-dim);color:var(--red);border:1px solid rgba(239,122,134,0.35);}
+.rchip.hit{background:var(--teal-dim);color:var(--teal);border:1px solid rgba(77,219,196,0.35);}
+
+/* disk track */
+.disk-track{position:relative;height:56px;margin:18px 0 8px;}
+.disk-line{position:absolute;left:0;right:0;top:26px;height:2px;background:var(--border);}
+.disk-dot{position:absolute;top:14px;width:26px;height:26px;transform:translateX(-50%);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:#0b0f14;}
+.disk-dot span.n{position:absolute;top:30px;font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);white-space:nowrap;left:50%;transform:translateX(-50%);}
+
+/* FAQ */
+.qa{border:1px solid var(--border-soft);border-radius:var(--radius);margin-bottom:10px;overflow:hidden;background:var(--panel);}
+.qa summary{
+  list-style:none;cursor:pointer;padding:15px 20px;display:flex;align-items:center;gap:12px;
+  font-family:var(--font-display);font-size:14.5px;font-weight:600;color:var(--text);
+}
+.qa summary::-webkit-details-marker{display:none;}
+.qa summary::before{content:"+";color:var(--teal);font-family:var(--font-mono);font-size:16px;width:16px;flex-shrink:0;}
+.qa[open] summary::before{content:"–";}
+.qa .qa-body{padding:0 20px 18px 48px;font-size:14px;color:var(--text-dim);}
+
+/* formula cheat grid */
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.fcard{background:var(--panel);border:1px solid var(--border-soft);border-radius:var(--radius);padding:16px 18px;}
+.fcard h4{font-size:13px;color:var(--teal);font-family:var(--font-mono);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;}
+.fcard .formula{margin:0;}
+
+footer{padding:40px 32px 60px;text-align:center;color:var(--text-faint);font-size:12.5px;font-family:var(--font-mono);}
+
+/* responsive */
+@media(max-width:880px){
+  .layout{grid-template-columns:1fr;}
+  .sidebar{
+    position:sticky;top:53px;height:auto;width:100%;
+    padding:12px 16px;border-right:none;border-bottom:1px solid var(--border-soft);
+    background:rgba(16,19,26,0.95);backdrop-filter:blur(10px);
+  }
+  .side-label{display:none;}
+  .side-nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px;}
+  .side-link{flex-shrink:0;white-space:nowrap;}
+  .side-link .pd{display:none;}
+  .content{padding:0 18px 80px;}
+  .grid-2,.grid-3,.fgrid{grid-template-columns:1fr;}
+  .topbar{padding:12px 18px;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="dot"></span>OS<span class="slash">//</span>REFERENCE</div>
+  <div class="tag">placement &amp; aptitude prep</div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-label">Contents</div>
+    <nav class="side-nav" id="sideNav">
+      <a class="side-link" href="#proc-mgmt"><span class="hex">0x01</span>Process Mgmt<span class="pd p1"></span></a>
+      <a class="side-link" href="#cpu-sched"><span class="hex">0x02</span>CPU Scheduling<span class="pd p0"></span></a>
+      <a class="side-link" href="#sync"><span class="hex">0x03</span>Synchronization<span class="pd p0"></span></a>
+      <a class="side-link" href="#deadlock"><span class="hex">0x04</span>Deadlocks<span class="pd p0"></span></a>
+      <a class="side-link" href="#mem-mgmt"><span class="hex">0x05</span>Memory Mgmt<span class="pd p0"></span></a>
+      <a class="side-link" href="#vmem"><span class="hex">0x06</span>Virtual Memory<span class="pd p0"></span></a>
+      <a class="side-link" href="#filesys"><span class="hex">0x07</span>File Systems<span class="pd p1"></span></a>
+      <a class="side-link" href="#disk-sched"><span class="hex">0x08</span>Disk Scheduling<span class="pd p1"></span></a>
+      <a class="side-link" href="#io"><span class="hex">0x09</span>I/O Mgmt<span class="pd p2"></span></a>
+      <a class="side-link" href="#faq"><span class="hex">0x0A</span>Rapid Fire<span class="pd p0"></span></a>
+      <a class="side-link" href="#formulas"><span class="hex">0x0B</span>Formula Sheet<span class="pd p0"></span></a>
+    </nav>
+  </aside>
+
+  <main class="content">
+
+    <div class="hero">
+      <div class="kicker">os --reference --for=placements</div>
+      <h1>Operating Systems,<br>the <span>interview-ready</span> map.</h1>
+      <p class="sub">Every core OS topic that shows up in tech-aptitude tests and interview rounds — scheduling, synchronization, memory, deadlocks, file systems — with the definitions, comparisons, formulas and solved examples you actually get asked about.</p>
+      <div class="stat-strip">
+        <div class="stat"><b>11</b><span>modules</span></div>
+        <div class="stat"><b>3</b><span>worked examples</span></div>
+        <div class="stat"><b>16</b><span>rapid-fire Q&amp;A</span></div>
+        <div class="stat"><b>P0</b><span>= high-yield tag</span></div>
+      </div>
+    </div>
+
+    <!-- 0x01 PROCESS MANAGEMENT -->
+    <section class="mod" id="proc-mgmt">
+      <div class="mod-head">
+        <span class="mod-hex">0x01</span>
+        <h2>Process Management</h2>
+        <span class="badge p1">P1 · common</span>
+      </div>
+      <p class="mod-intro">A <b style="color:var(--text)">program</b> is passive code sitting on disk. A <b style="color:var(--text)">process</b> is that program in execution — it owns memory, registers, open files and a state. Interviewers love probing this boundary.</p>
+
+      <h3 class="sub-h">Process lifecycle</h3>
+      <div class="card">
+        <div class="chip-row">
+          <span class="chip on">NEW</span><span class="arrow">→</span>
+          <span class="chip on">READY</span><span class="arrow">→</span>
+          <span class="chip on">RUNNING</span><span class="arrow">→</span>
+          <span class="chip on">TERMINATED</span>
+        </div>
+        <div class="chip-row">
+          <span class="chip">RUNNING</span><span class="arrow">↔ (I/O wait)</span>
+          <span class="chip">WAITING</span><span class="arrow">↔ (I/O done)</span>
+          <span class="chip">READY</span>
+        </div>
+        <p style="margin-top:8px;font-size:13.5px;">RUNNING → READY happens on <b style="color:var(--text)">preemption</b> (timer interrupt / higher-priority arrival). RUNNING → WAITING happens on an I/O or event request. Suspended variants (Suspended-Ready, Suspended-Blocked) exist too — used by the medium-term scheduler when swapping processes out of memory.</p>
+      </div>
+
+      <h3 class="sub-h">Process Control Block (PCB)</h3>
+      <div class="card">
+        <ul class="plain">
+          <li><b>Process ID</b> — unique identifier</li>
+          <li><b>Process state</b> — new / ready / running / waiting / terminated</li>
+          <li><b>Program counter</b> — address of next instruction</li>
+          <li><b>CPU registers</b> — saved on every context switch</li>
+          <li><b>Scheduling info</b> — priority, queue pointers</li>
+          <li><b>Memory info</b> — base/limit registers, page/segment tables</li>
+          <li><b>Accounting &amp; I/O status</b> — CPU used, open files, allocated devices</li>
+        </ul>
+      </div>
+      <div class="note"><span class="ic">i</span><div>A <b>context switch</b> saves the PCB of the running process and loads the PCB of the next one. It does zero useful work itself — it is pure overhead, which is exactly why interviewers ask "why is context switching expensive?"</div></div>
+
+      <h3 class="sub-h">Process vs Thread</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Aspect</th><th>Process</th><th>Thread</th></tr></thead>
+        <tbody>
+          <tr><td>Memory</td><td>Own separate address space</td><td>Shares address space with sibling threads</td></tr>
+          <tr><td>Creation cost</td><td>Heavy (new memory map, tables)</td><td>Lightweight</td></tr>
+          <tr><td>Communication</td><td>Needs IPC (pipes, shared memory, sockets)</td><td>Direct, via shared memory</td></tr>
+          <tr><td>Failure impact</td><td>Isolated from other processes</td><td>One thread crashing can take down the whole process</td></tr>
+          <tr><td>Own resources</td><td>Full set (memory, files, PCB)</td><td>Just PC, registers, stack</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 class="sub-h">Types of schedulers</h3>
+      <div class="grid-3">
+        <div class="card"><b style="color:var(--teal);font-family:var(--font-mono);font-size:12px;">LONG-TERM</b><p style="margin-top:8px;font-size:13.5px;">Job scheduler. Decides which processes are admitted into the ready queue. Controls the <b style="color:var(--text)">degree of multiprogramming</b>. Runs rarely.</p></div>
+        <div class="card"><b style="color:var(--amber);font-family:var(--font-mono);font-size:12px;">SHORT-TERM</b><p style="margin-top:8px;font-size:13.5px;">CPU scheduler. Picks the next process from the ready queue to run. Runs extremely frequently (milliseconds) — must be fast.</p></div>
+        <div class="card"><b style="color:var(--violet);font-family:var(--font-mono);font-size:12px;">MEDIUM-TERM</b><p style="margin-top:8px;font-size:13.5px;">Handles swapping — suspends and resumes processes to manage memory pressure.</p></div>
+      </div>
+    </section>
+
+    <!-- 0x02 CPU SCHEDULING -->
+    <section class="mod" id="cpu-sched">
+      <div class="mod-head">
+        <span class="mod-hex">0x02</span>
+        <h2>CPU Scheduling</h2>
+        <span class="badge p0">P0 · high-yield</span>
+      </div>
+      <p class="mod-intro">The single most-tested OS topic. Know the criteria, the algorithm trade-offs, and be able to draw a Gantt chart under time pressure.</p>
+
+      <h3 class="sub-h">Scheduling criteria</h3>
+      <div class="card">
+        <ul class="plain">
+          <li><b>CPU utilization</b> — keep the CPU as busy as possible (maximize)</li>
+          <li><b>Throughput</b> — processes completed per unit time (maximize)</li>
+          <li><b>Turnaround time</b> — total time from arrival to completion (minimize)</li>
+          <li><b>Waiting time</b> — total time spent in the ready queue (minimize)</li>
+          <li><b>Response time</b> — time to first response, not completion — matters most for interactive systems (minimize)</li>
+        </ul>
+      </div>
+      <div class="formula"><span class="lbl">Core formulas</span>Turnaround Time (TAT) = Completion Time − Arrival Time
+Waiting Time (WT)    = Turnaround Time − Burst Time
+Response Time (RT)   = Time of first CPU allotment − Arrival Time</div>
+
+      <h3 class="sub-h">Algorithm comparison</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Algorithm</th><th>Type</th><th>Idea</th><th>Weakness</th></tr></thead>
+        <tbody>
+          <tr><td><b>FCFS</b></td><td>Non-preemptive</td><td>Serve in arrival order</td><td>Convoy effect — short jobs stuck behind one long job</td></tr>
+          <tr><td><b>SJF</b></td><td>Non-preemptive</td><td>Shortest burst time next</td><td>Needs burst time known in advance; starves long jobs</td></tr>
+          <tr><td><b>SRTF</b></td><td>Preemptive SJF</td><td>Preempt if a new arrival has shorter remaining time</td><td>Frequent context switches; starvation</td></tr>
+          <tr><td><b>Priority</b></td><td>Either</td><td>Highest priority runs first</td><td>Starvation of low priority — fixed with <b>aging</b></td></tr>
+          <tr><td><b>Round Robin</b></td><td>Preemptive</td><td>Fixed time quantum, circular ready queue</td><td>Quantum too small → overhead; too large → degrades to FCFS</td></tr>
+          <tr><td><b>Multilevel Queue</b></td><td>—</td><td>Separate queues per process class (system/interactive/batch)</td><td>Fixed priority between queues can starve lower ones</td></tr>
+          <tr><td><b>MLFQ</b></td><td>—</td><td>Processes move between queues based on observed behavior</td><td>Most flexible, but most complex to tune</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 class="sub-h">Worked example — SJF (non-preemptive)</h3>
+      <div class="card">
+        <div class="table-wrap"><table>
+          <thead><tr><th>Process</th><th>Arrival</th><th>Burst</th></tr></thead>
+          <tbody>
+            <tr><td>P1</td><td>0</td><td>5</td></tr>
+            <tr><td>P2</td><td>1</td><td>3</td></tr>
+            <tr><td>P3</td><td>2</td><td>8</td></tr>
+            <tr><td>P4</td><td>3</td><td>6</td></tr>
+          </tbody>
+        </table></div>
+        <div class="gantt-track">
+          <div class="gantt-seg" style="left:0%;width:22.73%;background:var(--teal);">P1</div>
+          <div class="gantt-seg" style="left:22.73%;width:13.64%;background:#3bb7a3;">P2</div>
+          <div class="gantt-seg" style="left:36.36%;width:27.27%;background:#2c8f80;">P4</div>
+          <div class="gantt-seg" style="left:63.64%;width:36.36%;background:#8fe0d1;">P3</div>
+        </div>
+        <div class="gantt-ticks">
+          <span class="gantt-tick" style="left:0%;">0</span>
+          <span class="gantt-tick" style="left:22.73%;">5</span>
+          <span class="gantt-tick" style="left:36.36%;">8</span>
+          <span class="gantt-tick" style="left:63.64%;">14</span>
+          <span class="gantt-tick" style="left:100%;">22</span>
+        </div>
+        <p style="margin-top:16px;font-size:13.5px;">At t=0 only P1 has arrived, so it runs first even though shorter jobs arrive later. At t=5, P2(3) beats P3(8) and P4(6). At t=8, P4(6) beats P3(8).<br><b style="color:var(--text)">Avg Waiting Time</b> = (0+4+5+12)/4 = <b style="color:var(--teal)">5.25</b> &nbsp;|&nbsp; <b style="color:var(--text)">Avg Turnaround Time</b> = (5+7+11+20)/4 = <b style="color:var(--teal)">10.75</b></p>
+      </div>
+      <div class="note"><span class="ic">i</span><div><b>Convoy effect</b> (FCFS) and <b>starvation</b> (SJF/Priority) are the two failure modes examiners love to name-drop. Round Robin trades both for higher context-switch overhead.</div></div>
+    </section>
+
+    <!-- 0x03 SYNCHRONIZATION -->
+    <section class="mod" id="sync">
+      <div class="mod-head">
+        <span class="mod-hex">0x03</span>
+        <h2>Process Synchronization</h2>
+        <span class="badge p0">P0 · high-yield</span>
+      </div>
+      <p class="mod-intro">A <b style="color:var(--text)">race condition</b> occurs when the outcome of concurrent execution depends on the timing/order of operations on shared data.</p>
+
+      <h3 class="sub-h">Critical Section requirements</h3>
+      <div class="card">
+        <ul class="plain">
+          <li><b>Mutual exclusion</b> — only one process in its critical section at a time</li>
+          <li><b>Progress</b> — deciding who enters next can't be postponed indefinitely</li>
+          <li><b>Bounded waiting</b> — a cap on how many times others enter before a waiting process gets its turn</li>
+        </ul>
+      </div>
+
+      <h3 class="sub-h">Semaphore vs Mutex</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Aspect</th><th>Mutex</th><th>Semaphore</th></tr></thead>
+        <tbody>
+          <tr><td>Nature</td><td>Locking mechanism</td><td>Signaling mechanism</td></tr>
+          <tr><td>Value</td><td>Binary (locked/unlocked)</td><td>Binary <i>or</i> counting (integer)</td></tr>
+          <tr><td>Ownership</td><td>Owned by the thread that locked it — only it can unlock</td><td>No ownership — any process can signal</td></tr>
+          <tr><td>Typical use</td><td>Protect one critical resource</td><td>Manage access to a pool of N resources / coordinate processes</td></tr>
+        </tbody>
+      </table></div>
+      <div class="formula"><span class="lbl">Semaphore operations (atomic)</span>wait(S):   while (S &lt;= 0) ;   S = S − 1;
+signal(S): S = S + 1;</div>
+
+      <h3 class="sub-h">Classic problems</h3>
+      <div class="grid-3">
+        <div class="card"><b style="color:var(--teal);font-family:var(--font-mono);font-size:12px;">PRODUCER–CONSUMER</b><p style="margin-top:8px;font-size:13.5px;">Bounded buffer. Semaphores <code>empty</code>, <code>full</code> and a <code>mutex</code> keep producers from overflowing and consumers from reading an empty buffer.</p></div>
+        <div class="card"><b style="color:var(--amber);font-family:var(--font-mono);font-size:12px;">READERS–WRITERS</b><p style="margin-top:8px;font-size:13.5px;">Many readers may read together; a writer needs exclusive access. Variants give priority to readers, writers, or neither (fair).</p></div>
+        <div class="card"><b style="color:var(--violet);font-family:var(--font-mono);font-size:12px;">DINING PHILOSOPHERS</b><p style="margin-top:8px;font-size:13.5px;">5 philosophers, 5 forks — illustrates deadlock/starvation. Fixed via resource ordering, an arbitrator, or seating only n−1 at once.</p></div>
+      </div>
+      <div class="note"><span class="ic">i</span><div><b>Monitors</b> are the higher-level alternative: an ADT with mutual exclusion built in automatically, using <code>condition variables</code> for internal waiting — less error-prone than raw semaphores.</div></div>
+    </section>
+
+    <!-- 0x04 DEADLOCKS -->
+    <section class="mod" id="deadlock">
+      <div class="mod-head">
+        <span class="mod-hex">0x04</span>
+        <h2>Deadlocks</h2>
+        <span class="badge p0">P0 · high-yield</span>
+      </div>
+      <p class="mod-intro">A deadlock is a set of processes each waiting for a resource held by another in the same set — nobody can proceed. All four conditions below must hold <i>simultaneously</i> for it to happen.</p>
+
+      <h3 class="sub-h">The four Coffman conditions</h3>
+      <div class="grid-2">
+        <div class="card"><b style="color:var(--red);font-family:var(--font-mono);font-size:12px;">1 · MUTUAL EXCLUSION</b><p style="margin-top:8px;font-size:13.5px;">At least one resource is held in a non-shareable mode.</p></div>
+        <div class="card"><b style="color:var(--red);font-family:var(--font-mono);font-size:12px;">2 · HOLD AND WAIT</b><p style="margin-top:8px;font-size:13.5px;">A process holds one resource while waiting for another.</p></div>
+        <div class="card"><b style="color:var(--red);font-family:var(--font-mono);font-size:12px;">3 · NO PREEMPTION</b><p style="margin-top:8px;font-size:13.5px;">A resource can't be forcibly taken from the process holding it.</p></div>
+        <div class="card"><b style="color:var(--red);font-family:var(--font-mono);font-size:12px;">4 · CIRCULAR WAIT</b><p style="margin-top:8px;font-size:13.5px;">A cycle of processes, each waiting on the next.</p></div>
+      </div>
+
+      <h3 class="sub-h">Handling strategies</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Strategy</th><th>Approach</th></tr></thead>
+        <tbody>
+          <tr><td><b>Prevention</b></td><td>Design the system so one of the four conditions can never hold</td></tr>
+          <tr><td><b>Avoidance</b></td><td>Grant a request only if the resulting state is provably "safe" — Banker's Algorithm</td></tr>
+          <tr><td><b>Detection &amp; Recovery</b></td><td>Let deadlocks happen, detect via a resource-allocation graph, recover by killing/preempting a process</td></tr>
+          <tr><td><b>Ignorance</b></td><td>The "Ostrich algorithm" — most general-purpose OSes (Linux, Windows) just ignore it since it's rare</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note"><span class="ic">i</span><div><b>Banker's Algorithm</b> in one line: compute <code>Need = Max − Allocation</code> for every process, then check whether a sequence of processes exists where each one's <code>Need</code> can be satisfied by currently <code>Available</code> resources plus what's released as earlier processes in the sequence finish. If such a sequence exists, the state is <b>safe</b>.</div></div>
+    </section>
+
+    <!-- 0x05 MEMORY MANAGEMENT -->
+    <section class="mod" id="mem-mgmt">
+      <div class="mod-head">
+        <span class="mod-hex">0x05</span>
+        <h2>Memory Management</h2>
+        <span class="badge p0">P0 · high-yield</span>
+      </div>
+      <p class="mod-intro">How the OS maps a process's logical view of memory onto physical RAM.</p>
+
+      <h3 class="sub-h">Contiguous allocation</h3>
+      <div class="card"><ul class="plain">
+        <li><b>Fixed partitioning</b> → wastes space inside a partition → <b>internal fragmentation</b></li>
+        <li><b>Variable partitioning</b> → leftover gaps between blocks → <b>external fragmentation</b> (fixed by compaction)</li>
+      </ul></div>
+
+      <h3 class="sub-h">Paging vs Segmentation</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Aspect</th><th>Paging</th><th>Segmentation</th></tr></thead>
+        <tbody>
+          <tr><td>Division</td><td>Fixed-size pages / frames</td><td>Variable-size logical segments (code, stack, heap)</td></tr>
+          <tr><td>Fragmentation</td><td>Internal (in the last page)</td><td>External</td></tr>
+          <tr><td>Visible to programmer</td><td>No — purely a hardware/OS mechanism</td><td>Yes — matches the program's logical structure</td></tr>
+          <tr><td>Address form</td><td>(page number, offset)</td><td>(segment number, offset)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="formula"><span class="lbl">Address translation (paging)</span>Physical Address = (Frame Number × Frame Size) + Offset</div>
+
+      <h3 class="sub-h">TLB &amp; effective access time</h3>
+      <div class="card">
+        <p style="font-size:13.5px;">The <b style="color:var(--text)">TLB</b> (Translation Lookaside Buffer) caches recent page-table entries so the CPU can skip a memory access on a hit. On a miss, the page table itself must be fetched from memory first — one extra trip.</p>
+        <div class="formula" style="white-space:normal;"><span class="lbl">Effective Memory Access Time (EMAT)</span>EMAT = hit_ratio × (TLB time + Memory time) + miss_ratio × (TLB time + 2 × Memory time)</div>
+      </div>
+      <div class="note"><span class="ic">i</span><div>When a single-level page table itself gets too large to sit contiguously in memory, the OS pages the page table too — <b>multilevel paging</b>.</div></div>
+    </section>
+
+    <!-- 0x06 VIRTUAL MEMORY -->
+    <section class="mod" id="vmem">
+      <div class="mod-head">
+        <span class="mod-hex">0x06</span>
+        <h2>Virtual Memory</h2>
+        <span class="badge p0">P0 · high-yield</span>
+      </div>
+      <p class="mod-intro"><b style="color:var(--text)">Demand paging</b> loads a page into memory only when it's actually referenced — this is what lets a process be larger than physical RAM.</p>
+
+      <h3 class="sub-h">Page replacement algorithms</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Algorithm</th><th>Idea</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td><b>FIFO</b></td><td>Evict the oldest loaded page</td><td>Simple, but suffers <b>Belady's Anomaly</b> — more frames can mean more faults</td></tr>
+          <tr><td><b>Optimal (MIN)</b></td><td>Evict the page not needed for the longest time in the future</td><td>Theoretical benchmark — needs future knowledge, not implementable</td></tr>
+          <tr><td><b>LRU</b></td><td>Evict the least recently used page</td><td>Good real-world approximation of Optimal; never suffers Belady's Anomaly</td></tr>
+          <tr><td><b>LFU</b></td><td>Evict the least frequently used page</td><td>Struggles when usage frequency changes over time</td></tr>
+          <tr><td><b>Clock / Second-Chance</b></td><td>Circular pointer + reference bit approximates LRU cheaply</td><td>Common in real OS implementations</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 class="sub-h">Worked example — FIFO vs LRU, 3 frames</h3>
+      <div class="card">
+        <p style="font-size:13.5px;">Reference string: <code>1, 2, 3, 4, 1, 2, 5, 1, 2, 3</code></p>
+        <div class="ref-row"><span class="rr-label">Ref</span>
+          <span class="rchip" style="background:var(--panel-2);color:var(--text-dim);border:1px solid var(--border);">1</span>
+          <span class="rchip" style="background:var(--panel-2);color:var(--text-dim);border:1px solid var(--border);">2</span>
+          <span class="rchip" style="background:var(--panel-2);color:var(--text-dim);border:1px solid var(--border);">3</span>
+          <span class="rchip" style="background:var(--panel-2);color:var(--text-dim);border:1px solid var(--border);">4</span>
+          <span class="rchip" style="background:var(--panel-2);color:var(--text-dim);border:1px solid var(--border);">1</span>
+          <span class="rchip" style="background:var(--panel-2);color:var(--text-dim);border:1px solid var(--border);">2</span>
+          <span class="rchip" style="background:var(--panel-2);color:var(--text-dim);border:1px solid var(--border);">5</span>
+          <span class="rchip" style="background:var(--panel-2);color:var(--text-dim);border:1px solid var(--border);">1</span>
+          <span class="rchip" style="background:var(--panel-2);color:var(--text-dim);border:1px solid var(--border);">2</span>
+          <span class="rchip" style="background:var(--panel-2);color:var(--text-dim);border:1px solid var(--border);">3</span>
+        </div>
+        <div class="ref-row"><span class="rr-label">FIFO</span>
+          <span class="rchip fault">F</span><span class="rchip fault">F</span><span class="rchip fault">F</span><span class="rchip fault">F</span>
+          <span class="rchip fault">F</span><span class="rchip fault">F</span><span class="rchip fault">F</span>
+          <span class="rchip hit">H</span><span class="rchip hit">H</span><span class="rchip fault">F</span>
+        </div>
+        <div class="ref-row"><span class="rr-label">LRU</span>
+          <span class="rchip fault">F</span><span class="rchip fault">F</span><span class="rchip fault">F</span><span class="rchip fault">F</span>
+          <span class="rchip fault">F</span><span class="rchip fault">F</span><span class="rchip fault">F</span>
+          <span class="rchip hit">H</span><span class="rchip hit">H</span><span class="rchip fault">F</span>
+        </div>
+        <p style="margin-top:14px;font-size:13.5px;">Both give <b style="color:var(--text)">8 faults / 10 references</b> here — that's specific to this string, not a general rule. LRU typically outperforms FIFO on longer traces and never suffers Belady's Anomaly, which is why it's preferred whenever the tracking overhead is affordable.</p>
+      </div>
+
+      <h3 class="sub-h">Thrashing</h3>
+      <div class="note"><span class="ic">i</span><div><b>Thrashing</b>: the system spends more time paging pages in/out than executing actual instructions — caused by too high a degree of multiprogramming for available frames. Fixed via the <b>working-set model</b> or by dialing back multiprogramming.</div></div>
+    </section>
+
+    <!-- 0x07 FILE SYSTEMS -->
+    <section class="mod" id="filesys">
+      <div class="mod-head">
+        <span class="mod-hex">0x07</span>
+        <h2>File Systems</h2>
+        <span class="badge p1">P1 · common</span>
+      </div>
+
+      <h3 class="sub-h">Allocation methods</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Method</th><th>How</th><th>Pros</th><th>Cons</th></tr></thead>
+        <tbody>
+          <tr><td><b>Contiguous</b></td><td>File occupies consecutive blocks</td><td>Fast sequential &amp; direct access</td><td>External fragmentation; hard to grow</td></tr>
+          <tr><td><b>Linked</b></td><td>Each block points to the next</td><td>No external fragmentation; easy growth</td><td>Slow random access; pointer overhead/risk</td></tr>
+          <tr><td><b>Indexed</b></td><td>Index block holds pointers to all data blocks</td><td>Direct access, no external fragmentation</td><td>Extra index block overhead; needs multilevel index for huge files</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 class="sub-h">Directory structures</h3>
+      <div class="chip-row">
+        <span class="chip">Single-level</span><span class="chip">Two-level</span><span class="chip on">Tree-structured</span><span class="chip">Acyclic-graph</span>
+      </div>
+      <p style="font-size:13.5px;max-width:700px;">Tree-structured directories (hierarchical folders) are what almost every modern OS uses. Acyclic-graph directories additionally allow shared subdirectories/files via links.</p>
+
+      <h3 class="sub-h">Free space &amp; inodes</h3>
+      <div class="card">
+        <ul class="plain">
+          <li><b>Bitmap</b> — one bit per block (0 = free, 1 = used); simple, but a full scan is costly on large disks</li>
+          <li><b>Linked list of free blocks</b> — no wasted space, but slow to traverse</li>
+          <li><b>inode</b> — Unix-style metadata structure holding file attributes plus direct and indirect (single/double/triple) pointers to data blocks</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 0x08 DISK SCHEDULING -->
+    <section class="mod" id="disk-sched">
+      <div class="mod-head">
+        <span class="mod-hex">0x08</span>
+        <h2>Disk Scheduling</h2>
+        <span class="badge p1">P1 · common</span>
+      </div>
+      <p class="mod-intro">Goal: minimize total head movement / seek time while servicing a queue of disk I/O requests.</p>
+
+      <div class="table-wrap"><table>
+        <thead><tr><th>Algorithm</th><th>Behavior</th></tr></thead>
+        <tbody>
+          <tr><td><b>FCFS</b></td><td>Serve requests in arrival order — simple, fair, but no optimization</td></tr>
+          <tr><td><b>SSTF</b></td><td>Always serve the nearest request first — good throughput, can starve far requests</td></tr>
+          <tr><td><b>SCAN</b> (elevator)</td><td>Sweep in one direction to the end of the disk, then reverse</td></tr>
+          <tr><td><b>C-SCAN</b></td><td>Like SCAN, but jumps back to the start without servicing on the return trip — more uniform wait times</td></tr>
+          <tr><td><b>LOOK</b></td><td>Like SCAN, but reverses as soon as there are no more requests ahead — doesn't go to the physical end</td></tr>
+          <tr><td><b>C-LOOK</b></td><td>Like C-SCAN, but only travels as far as the last request before jumping back</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 class="sub-h">Worked example</h3>
+      <div class="card">
+        <p style="font-size:13.5px;">Requests: <code>98, 183, 37, 122, 14, 124, 65, 67</code> &nbsp;·&nbsp; Head starts at <code>53</code> &nbsp;·&nbsp; Disk range <code>0–199</code></p>
+
+        <p style="font-size:12.5px;color:var(--text-faint);margin:14px 0 2px;">SSTF — path: 53→65→67→37→14→98→122→124→183</p>
+        <div class="disk-track">
+          <div class="disk-line"></div>
+          <div class="disk-dot" style="left:26.6%;background:var(--amber);">1</div><span class="n" style="position:absolute;top:44px;left:26.6%;transform:translateX(-50%);font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);">65</span>
+          <div class="disk-dot" style="left:33.7%;background:var(--amber);">2</div><span class="n" style="position:absolute;top:44px;left:33.7%;transform:translateX(-50%);font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);">67</span>
+          <div class="disk-dot" style="left:18.6%;background:var(--amber);">3</div><span class="n" style="position:absolute;top:44px;left:18.6%;transform:translateX(-50%);font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);">37</span>
+          <div class="disk-dot" style="left:7%;background:var(--amber);">4</div><span class="n" style="position:absolute;top:44px;left:7%;transform:translateX(-50%);font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);">14</span>
+          <div class="disk-dot" style="left:49.2%;background:var(--amber);">5</div><span class="n" style="position:absolute;top:44px;left:49.2%;transform:translateX(-50%);font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);">98</span>
+          <div class="disk-dot" style="left:61.3%;background:var(--amber);">6</div><span class="n" style="position:absolute;top:44px;left:61.3%;transform:translateX(-50%);font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);">122</span>
+          <div class="disk-dot" style="left:62.3%;background:var(--amber);">7</div>
+          <div class="disk-dot" style="left:92%;background:var(--amber);">8</div><span class="n" style="position:absolute;top:44px;left:92%;transform:translateX(-50%);font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);">183</span>
+        </div>
+        <p style="font-size:13.5px;">Total head movement = <b style="color:var(--amber)">236</b> cylinders</p>
+
+        <p style="font-size:12.5px;color:var(--text-faint);margin:20px 0 2px;">SCAN (moving toward 199 first) — path: 53→65→67→98→122→124→183→199→14</p>
+        <div class="disk-track">
+          <div class="disk-line"></div>
+          <div class="disk-dot" style="left:26.6%;background:var(--teal);">1</div>
+          <div class="disk-dot" style="left:33.7%;background:var(--teal);">2</div>
+          <div class="disk-dot" style="left:49.2%;background:var(--teal);">3</div>
+          <div class="disk-dot" style="left:61.3%;background:var(--teal);">4</div>
+          <div class="disk-dot" style="left:62.3%;background:var(--teal);">5</div>
+          <div class="disk-dot" style="left:92%;background:var(--teal);">6</div>
+          <div class="disk-dot" style="left:100%;background:var(--teal);">7</div><span class="n" style="position:absolute;top:44px;left:97%;transform:translateX(-50%);font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);">199 (end)</span>
+          <div class="disk-dot" style="left:7%;background:var(--teal);">8</div><span class="n" style="position:absolute;top:44px;left:7%;transform:translateX(-50%);font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);">14</span>
+        </div>
+        <p style="font-size:13.5px;">(199−53) + (199−14) = <b style="color:var(--teal)">331</b> cylinders</p>
+        <p style="margin-top:8px;font-size:13.5px;">SSTF wins on this exact request set, but remember it can <b style="color:var(--text)">starve</b> a request sitting far from the cluster of activity — a classic follow-up question.</p>
+      </div>
+    </section>
+
+    <!-- 0x09 I/O MANAGEMENT -->
+    <section class="mod" id="io">
+      <div class="mod-head">
+        <span class="mod-hex">0x09</span>
+        <h2>I/O Management</h2>
+        <span class="badge p2">P2 · good to know</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="sub-h" style="margin-top:0;">I/O techniques</h3>
+          <ul class="plain">
+            <li><b>Polling</b> — CPU repeatedly checks device status; wastes cycles</li>
+            <li><b>Interrupt-driven I/O</b> — device signals the CPU when ready; CPU is free meanwhile</li>
+            <li><b>DMA</b> — a dedicated controller moves data directly between device and memory, bypassing the CPU for the bulk transfer</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="sub-h" style="margin-top:0;">Buffering, caching, spooling</h3>
+          <ul class="plain">
+            <li><b>Buffering</b> — temporary storage while transferring data between devices of different speeds</li>
+            <li><b>Caching</b> — a copy of data kept around for faster future access</li>
+            <li><b>Spooling</b> — queues jobs for a device that can only serve one at a time (e.g. a printer)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 0x0A RAPID FIRE -->
+    <section class="mod" id="faq">
+      <div class="mod-head">
+        <span class="mod-hex">0x0A</span>
+        <h2>Rapid Fire — Interview Q&amp;A</h2>
+        <span class="badge p0">P0 · high-yield</span>
+      </div>
+      <p class="mod-intro">The one-liners that come up again and again in tech-aptitude and HR-adjacent technical rounds. Tap to expand.</p>
+
+      <details class="qa"><summary>What exactly is a deadlock?</summary><div class="qa-body">A state where a set of processes are each blocked, waiting for a resource held by another process in the same set — forming a cycle where none can proceed without external intervention.</div></details>
+
+      <details class="qa"><summary>Difference between a process and a thread, in one line?</summary><div class="qa-body">A process has its own isolated address space; a thread shares its process's address space with sibling threads and only owns its own stack, registers and program counter.</div></details>
+
+      <details class="qa"><summary>What is thrashing?</summary><div class="qa-body">The system spends more time swapping pages in and out than executing actual instructions, because too many processes are competing for too few frames.</div></details>
+
+      <details class="qa"><summary>What is virtual memory, really?</summary><div class="qa-body">An abstraction that lets a process address more memory than physically exists, by transparently moving pages between RAM and disk on demand.</div></details>
+
+      <details class="qa"><summary>Paging vs segmentation — the one-line difference?</summary><div class="qa-body">Paging splits memory into fixed-size, programmer-invisible pages (internal fragmentation); segmentation splits it into variable-size, logically meaningful segments (external fragmentation).</div></details>
+
+      <details class="qa"><summary>What is a race condition?</summary><div class="qa-body">A bug where the result of concurrent execution depends on the unpredictable timing/interleaving of operations on shared data.</div></details>
+
+      <details class="qa"><summary>Semaphore vs mutex?</summary><div class="qa-body">A mutex is a binary lock owned by whichever thread holds it. A semaphore is a signaling counter with no ownership — it can allow multiple holders and be signaled by any process, making it suited to managing a pool of resources.</div></details>
+
+      <details class="qa"><summary>What is Belady's Anomaly?</summary><div class="qa-body">The counterintuitive case, seen with FIFO page replacement, where adding more page frames actually increases the number of page faults instead of reducing them.</div></details>
+
+      <details class="qa"><summary>What causes the convoy effect, and where?</summary><div class="qa-body">In FCFS scheduling, one long CPU-bound process at the front of the queue makes every shorter process behind it wait unnecessarily long.</div></details>
+
+      <details class="qa"><summary>What is starvation, and how is it usually fixed?</summary><div class="qa-body">A process waits indefinitely because the scheduler keeps favoring others (e.g. low priority in Priority Scheduling). Fixed with aging — gradually raising the priority of processes that have waited a long time.</div></details>
+
+      <details class="qa"><summary>Why is a context switch called "pure overhead"?</summary><div class="qa-body">Because the time spent saving and restoring PCBs doesn't advance either process's actual computation — it's cost paid purely to enable multitasking.</div></details>
+
+      <details class="qa"><summary>Preemptive vs non-preemptive scheduling?</summary><div class="qa-body">Preemptive schedulers can forcibly take the CPU away from a running process (e.g. Round Robin, SRTF); non-preemptive ones let a process run to completion or until it voluntarily yields (e.g. FCFS, SJF).</div></details>
+
+      <details class="qa"><summary>Zombie process vs orphan process?</summary><div class="qa-body">A zombie has finished executing but still has an entry in the process table because its parent hasn't read its exit status yet. An orphan is a process whose parent terminated before it did — it gets adopted by the init/systemd process.</div></details>
+
+      <details class="qa"><summary>Logical address vs physical address?</summary><div class="qa-body">A logical (virtual) address is generated by the CPU and is what the running program sees; a physical address is the actual location in RAM, produced after translation via the page or segment table.</div></details>
+
+      <details class="qa"><summary>What is the Banker's Algorithm used for?</summary><div class="qa-body">Deadlock avoidance — it only grants a resource request if the resulting system state is provably "safe," i.e. a completion order exists for all processes.</div></details>
+
+      <details class="qa"><summary>fork() vs exec() in Unix?</summary><div class="qa-body">fork() creates a near-identical copy of the calling process as a new child process; exec() replaces the calling process's own memory image with a new program entirely.</div></details>
+
+      <details class="qa"><summary>What's the point of a monitor over raw semaphores?</summary><div class="qa-body">A monitor is a higher-level construct that bundles shared data with the procedures that access it and enforces mutual exclusion automatically, using condition variables for internal waiting — far less error-prone than hand-placed wait()/signal() calls.</div></details>
+    </section>
+
+    <!-- 0x0B FORMULA SHEET -->
+    <section class="mod" id="formulas">
+      <div class="mod-head">
+        <span class="mod-hex">0x0B</span>
+        <h2>Formula Cheat-Sheet</h2>
+        <span class="badge p0">P0 · high-yield</span>
+      </div>
+      <p class="mod-intro">Everything you'd need to solve a numerical OS question, in one place.</p>
+
+      <div class="fgrid">
+        <div class="fcard"><h4>Scheduling</h4><div class="formula">TAT = Completion Time − Arrival Time
+WT  = TAT − Burst Time
+RT  = First CPU allotment − Arrival Time</div></div>
+
+        <div class="fcard"><h4>Paging address translation</h4><div class="formula">Physical Addr = (Frame No. × Frame Size) + Offset
+Offset bits   = log2(Page Size)</div></div>
+
+        <div class="fcard"><h4>Memory sizing</h4><div class="formula">No. of pages  = Logical Space / Page Size
+No. of frames = Physical Memory / Frame Size</div></div>
+
+        <div class="fcard"><h4>Effective memory access time</h4><div class="formula">EMAT = h×(TLB + Mem) + (1−h)×(TLB + 2×Mem)</div></div>
+
+        <div class="fcard"><h4>Disk scheduling</h4><div class="formula">Total Head Movement = Σ |consecutive cylinder differences|
+                       (in the order the algorithm services them)</div></div>
+
+        <div class="fcard"><h4>Deadlock avoidance</h4><div class="formula">Need[i] = Max[i] − Allocation[i]
+Safe if a completion order exists where
+Need[i] ≤ Available at that point, for all i</div></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>compiled for placement season · built to be skimmed, not memorized cover-to-cover</footer>
+
+<script>
+  // active-link highlighting
+  const links = Array.from(document.querySelectorAll('.side-link'));
+  const sections = links.map(l => document.querySelector(l.getAttribute('href')));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = '#' + entry.target.id;
+      const link = links.find(l => l.getAttribute('href') === id);
+      if (!link) return;
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+  sections.forEach(s => { if (s) io.observe(s); });
+</script>
+</body>
+</html>
